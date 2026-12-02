@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beysoy 2. El Vitrin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bayinin vitrin camındaki fiyat kartı gibi; net, güven veren, satış odaklı
+   IDEA: galerideki aracın ön camına asılan bilgi kartı
+   PICTURE: aracın fotoğrafları (varsa), yoksa ekspertiz şeması büyük
+   COLOUR and TYPE: beyaz zemin, lacivert marka bandı, tek turuncu vurgu (fiyat); Figtree
+   LAYOUT: tek sütun telefon; altta sabit Ara / WhatsApp çubuğu */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6FA,#0C1018);--card:light-dark(#fff,#151B26);--ink:light-dark(#0F1B2D,#E8EDF5);--muted:light-dark(#55637A,#97A3B8);--line:light-dark(#E2E7EF,#263142);--navy:light-dark(#12305F,#1C3B70);--acc:light-dark(#C2410C,#FB923C);--wa:light-dark(#0E7A3F,#3DD68C);--wabg:light-dark(#E3F6EA,#0F2A1B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;letter-spacing:.01em;font-size:17px}.brand small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.badge{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.gal{position:relative;margin:14px 0 0;border-radius:18px;overflow:hidden;background:#0b0f16}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.track figure{margin:0;flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.nav.p{left:8px}.nav.n{right:8px}.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.1;margin:2px 0 8px;text-wrap:balance;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.price span{color:var(--muted);font-size:14px;font-weight:600}.price b{font-size:clamp(28px,8vw,40px);color:var(--acc);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.h2{font-size:17px;font-weight:800;margin:0 0 10px}
+.ek{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.ek svg{flex:0 0 auto}
+.lg{flex:1;min-width:170px;font-size:15px}.lg div{margin-bottom:6px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg .tr{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dan{display:flex;align-items:center;gap:12px}.av{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.dan .meta{color:var(--muted);font-size:14px}.tel{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.bar .btn{min-height:54px;font-size:17px}.bar .call{background:var(--navy);color:#fff;border-color:var(--navy)}.bar .wa{background:var(--wabg);color:var(--wa);border-color:transparent}
+.note{color:var(--muted);font-size:13px;margin:14px 2px 0}
+.staff{margin:18px 2px 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.staff a{color:var(--muted)}.staffbar{background:#FFF4E0;color:#7A3E00;border-radius:14px;padding:10px 14px;margin-top:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}
+.staffbar a{color:#7A3E00;white-space:nowrap}
+.empty{text-align:center;padding:48px 18px}.empty h1{font-size:26px}
+.ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#C9D6EE;background:linear-gradient(160deg,#1C3B70,#0B1730);font-weight:700}
+.ph svg{width:96px;height:auto;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">BEYSOY OTOMOTİV<small>2. El Vitrin · Konya</small></div><span class="badge" id="bdg">Ekspertizli</span></header>
+<main class="wrap" id="app"><div class="empty"><p>Araç bilgileri yükleniyor…</p></div></main>
+<div class="bar" id="bar" hidden><div class="in"><a class="btn call" id="call">Ara</a><a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div></div>
+<script>
+{
+const OTOPANEL="https://claude.ai/artifact/UXiCVo4cTbMpLtigiDP3Qy";
+const EK_P=["kaput","tavan","bagaj","onT","arkaT","solOnC","solOnK","solArK","solArC","sagOnC","sagOnK","sagArK","sagArC"];
+const EK_AD={kaput:"Kaput",tavan:"Tavan",bagaj:"Bagaj",onT:"Ön tampon",arkaT:"Arka tampon",solOnC:"Sol ön çamurluk",solOnK:"Sol ön kapı",solArK:"Sol arka kapı",solArC:"Sol arka çamurluk",sagOnC:"Sağ ön çamurluk",sagOnK:"Sağ ön kapı",sagArK:"Sağ arka kapı",sagArC:"Sağ arka çamurluk"};
+const EK_R={0:"#B9C0CC",1:"#F59E42",2:"#3B82F6",3:"#EF4444"};
+const B32="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const $=id=>document.getElementById(id);
+function el(t,a,k){const e=document.createElement(t);if(a)for(const x in a){const v=a[x];if(v==null)continue;if(x==="text")e.textContent=v;else if(x==="class")e.className=v;else if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}(k||[]).forEach(c=>{if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function s(v){return typeof v==="string"?v:(v==null?"":String(v))}
+function tl(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" ₺"}
+function b32dec(t){const out=[];let buf=0,bits=0;for(const ch of t){const v=B32.indexOf(ch);if(v<0)throw new Error("bad");buf=(buf<<5)|v;bits+=5;if(bits>=8){bits-=8;out.push((buf>>bits)&255)}}return new Uint8Array(out)}
+async function decode(h){const m=/^#?([VU])([A-Z2-7]+)$/.exec(h||"");if(!m)return null;let bytes=b32dec(m[2]);
+  if(m[1]==="V"){const ds=new DecompressionStream("deflate-raw");bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+  const o=JSON.parse(new TextDecoder().decode(bytes));return o&&typeof o==="object"?o:null}
+function okLink(u){u=s(u);return /^https:\/\/([a-z0-9-]+\.)*(sahibinden\.com|arabam\.com|beysoy\.com\.tr)\//i.test(u)?u:""}
+function phone(p){let d=s(p).replace(/\D/g,"");if(!d)return"";if(d.length===10&&d[0]==="5")d="90"+d;if(d.length===11&&d[0]==="0")d="9"+d;return d.length===12&&d.startsWith("90")?d:""}
+function telFmt(d){return d?"0"+d.slice(2,5)+" "+d.slice(5,8)+" "+d.slice(8,10)+" "+d.slice(10):""}
+function ekSvg(parts){const NS="http://www.w3.org/2000/svg";const E=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const sv=E("svg",{viewBox:"0 0 120 172",width:"132",height:"189",role:"img","aria-label":"Kaporta şeması"});
+  const R=(p,x,y,w,h,rx)=>{const r=E("rect",{x,y,width:w,height:h,rx:rx||4,fill:EK_R[parts[p]||0],stroke:"#fff","stroke-width":"1.5"});const t=E("title",{});t.textContent=EK_AD[p];r.appendChild(t);sv.appendChild(r)};
+  R("onT",36,2,48,10,4);R("kaput",34,15,52,34,8);R("tavan",36,52,48,58,6);R("bagaj",34,113,52,30,8);R("arkaT",36,146,48,10,4);
+  R("solOnC",4,18,26,30,8);R("solOnK",4,51,26,30,4);R("solArK",4,84,26,30,4);R("solArC",4,117,26,30,8);R("sagOnC",90,18,26,30,8);R("sagOnK",90,51,26,30,4);R("sagArK",90,84,26,30,4);R("sagArC",90,117,26,30,8);
+  const tx=E("text",{x:60,y:169,"text-anchor":"middle","font-size":"8",fill:"currentColor",opacity:".6"});tx.textContent="ön ↑";sv.insertBefore(tx,sv.firstChild);return sv}
+function truck(){const NS="http://www.w3.org/2000/svg";const sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 120 60");sv.innerHTML='<rect x="4" y="12" width="70" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M74 22h22l14 14v8H74z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="48" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="48" r="7" fill="none" stroke="currentColor" stroke-width="3"/>';return sv}
+function staffKey(){try{return localStorage.getItem("bsy_danisman")==="1"}catch(e){return false}}
+function render(o){const app=$("app");app.textContent="";
+  const title=s(o.t)||"İkinci el araç";document.title=title+" · Beysoy 2. El";
+  const ph=(Array.isArray(o.ph)?o.ph:[]).filter(b=>typeof b==="string"&&/^[A-Za-z0-9+/=]+$/.test(b)).slice(0,6);
+  const links=[["ls","sahibinden.com ilanı"],["la","arabam.com ilanı"],["lb","beysoy.com.tr"]].map(q=>[okLink(o[q[0]]),q[1]]).filter(q=>q[0]);
+  const k=s(o.k).replace(/[^A-Z0-9]/g,"");
+  if(staffKey()&&k)app.appendChild(el("div",{class:"staffbar"},[el("span",{text:"Danışman modu"}),el("a",{href:OTOPANEL+"#arac-"+k,target:"_blank",rel:"noopener",text:"OtoPanel'de aç →"})]));
+  const gal=el("div",{class:"gal"});
+  if(ph.length){const tr=el("div",{class:"track",tabindex:"0","aria-label":"Fotoğraflar"});ph.forEach((b,i)=>tr.appendChild(el("figure",{},[el("img",{src:"data:image/jpeg;base64,"+b,alt:title+" fotoğraf "+(i+1)})])));
+    const cnt=el("span",{class:"cnt",text:"1 / "+ph.length});gal.append(tr,cnt);
+    const go=d=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);const n=Math.max(0,Math.min(ph.length-1,i+d));tr.scrollTo({left:n*tr.clientWidth})};
+    if(ph.length>1){gal.append(el("button",{class:"nav p","aria-label":"Önceki fotoğraf",onclick:()=>go(-1),text:"‹"}),el("button",{class:"nav n","aria-label":"Sonraki fotoğraf",onclick:()=>go(1),text:"›"}))}
+    tr.addEventListener("scroll",()=>{cnt.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+ph.length},{passive:true});
+    tr.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)})}
+  else{const p=el("div",{class:"ph"},[truck(),el("span",{text:links.length?"Fotoğraflar ilanda":"Fotoğraf için danışmanınıza yazın"})]);gal.appendChild(p)}
+  app.appendChild(gal);
+  const chips=[o.y?String(o.y|0):"",o.km?(+o.km).toLocaleString("tr-TR")+" km":"",s(o.r)].filter(Boolean);
+  const head=el("section",{class:"card"},[el("h1",{text:title}),chips.length?el("div",{class:"chips"},chips.map(c=>el("span",{class:"chip",text:c}))):null]);
+  if(+o.f>0)head.appendChild(el("div",{class:"price"},[el("span",{text:"Liste fiyatı"}),el("b",{text:tl(+o.f)})]));
+  app.appendChild(head);
+  const code=s(o.e);const parts={};if(/^[0-3]{13}$/.test(code))EK_P.forEach((p,i)=>{if(+code[i])parts[p]=+code[i]});
+  const others=(Array.isArray(o.eo)?o.eo:[]).filter(x=>x&&typeof x.t==="string"&&[1,2,3].includes(x.s)).slice(0,8);
+  if(code||others.length||o.et||o.eorj){const g={3:[],2:[],1:[]};Object.keys(parts).forEach(p=>g[parts[p]].push(EK_AD[p]));others.forEach(x=>g[x.s].push(x.t.charAt(0)+x.t.slice(1).toLocaleLowerCase("tr")));
+    const lg=el("div",{class:"lg"});let any=false;[[3,"Değişen"],[2,"Boyalı"],[1,"Lokal boyalı"]].forEach(q=>{if(g[q[0]].length){any=true;lg.appendChild(el("div",{},[el("i",{style:"background:"+EK_R[q[0]]}),el("b",{text:q[1]+": "}),g[q[0]].join(", ")]))}});
+    lg.appendChild(el("div",{},[el("i",{style:"background:"+EK_R[0]}),el("b",{text:any?"Diğer parçalar orijinal":"Tüm parçalar orijinal"})]));
+    if(s(o.et))lg.appendChild(el("div",{class:"tr"},[el("b",{text:"Tramer: "}),s(o.et).charAt(0)+s(o.et).slice(1).toLocaleLowerCase("tr")]));
+    app.appendChild(el("section",{class:"card"},[el("div",{class:"h2",text:"Ekspertiz"}),el("div",{class:"ek"},[ekSvg(parts),lg])]))}
+  else $("bdg").textContent="2. El";
+  if(links.length)app.appendChild(el("section",{class:"card"},[el("div",{class:"h2",text:"İlanlar"}),el("div",{class:"links"},links.map(q=>el("a",{class:"btn",href:q[0],target:"_blank",rel:"noopener",text:q[1]+" ↗"})))]));
+  const tel=phone(o.p),ad=s(o.n).trim();
+  if(tel||ad){app.appendChild(el("section",{class:"card"},[el("div",{class:"dan"},[el("div",{class:"av",text:(ad||"B").charAt(0).toLocaleUpperCase("tr")}),el("div",{},[el("b",{text:ad||"Satış danışmanınız"}),el("div",{class:"meta"},["Beysoy Otomotiv",tel?" · ":"",tel?el("span",{class:"tel",text:telFmt(tel)}):null])])])]))}
+  app.appendChild(el("p",{class:"note",text:"Fiyat ve bilgiler bilgilendirme amaçlıdır; aracın son durumu için danışmanınızla görüşün."}));
+  if(tel){const msg="Merhaba, "+[o.y?String(o.y|0):"",title].filter(Boolean).join(" ")+(o.km?" ("+(+o.km).toLocaleString("tr-TR")+" km)":"")+" aracınızla ilgileniyorum.";
+    $("call").href="tel:+"+tel;$("call").textContent="Ara";$("call").setAttribute("aria-label","Ara: "+telFmt(tel));
+    $("wa").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);$("bar").hidden=false}
+  if(k){const sf=el("div",{class:"staff"},[el("span",{text:"Beysoy ekibi:"}),el("a",{href:OTOPANEL+"#arac-"+k,target:"_blank",rel:"noopener",text:"OtoPanel'de aç"}),el("a",{href:"#",onclick:e=>{e.preventDefault();try{localStorage.setItem("bsy_danisman",staffKey()?"0":"1")}catch(er){}render(o)},text:staffKey()?"Danışman modunu kapat":"Bu telefonda danışman modunu aç"})]);app.appendChild(sf)}}
+function empty(msg){$("app").textContent="";$("bar").hidden=true;$("app").appendChild(el("div",{class:"empty"},[el("h1",{text:"Beysoy 2. El"}),el("p",{text:msg})]))}
+async function load(){const h=location.hash;if(!h||h.length<3){empty("Araç bilgisi için araç üzerindeki QR kodu okutun ya da danışmanınızın gönderdiği bağlantıyı açın.");return}
+  try{const o=await decode(h);if(!o)throw 0;render(o);scrollTo(0,0)}catch(e){empty("Bu bağlantı açılamadı. Danışmanınızdan yeni bağlantı isteyin.")}}
+addEventListener("hashchange",load);load();
+}
+</script>
+</body>
+</html>
