@@ -85,7 +85,7 @@ function truck(){const NS="http://www.w3.org/2000/svg";const sv=document.createE
 const CANLI="stok.json";let CL=null;
 async function canli(){if(CL)return CL;try{const r=await fetch(CANLI+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();CL=j&&typeof j==="object"&&j.a?j:{a:{}};}catch(e){CL=null}return CL}
 function plakaOf(k){k=s(k).toUpperCase().replace(/[^A-Z0-9]/g,"");const m=/^P?(\d{2}[A-Z]{1,3}\d{2,5})$/.exec(k);return m?m[1]:""}
-function birlestir(o,c){const x=Object.assign({},o);if(+c.f>0)x.f=+c.f;if(+c.km>0)x.km=+c.km;["ls","la","lb"].forEach(q=>{if(c[q])x[q]=c[q]});if(!x.t&&c.t)x.t=c.t;if(!x.y&&c.y)x.y=c.y;if(!x.r&&c.r)x.r=c.r;x._canli=1;return x}
+function birlestir(o,c){if(Array.isArray(c))c={f:c[0],km:c[1]};const x=Object.assign({},o);if(+c.f>0)x.f=+c.f;if(+c.km>0)x.km=+c.km;["ls","la","lb"].forEach(q=>{if(c[q])x[q]=c[q]});if(!x.t&&c.t)x.t=c.t;if(!x.y&&c.y)x.y=c.y;if(!x.r&&c.r)x.r=c.r;x._canli=1;return x}
 function staffKey(){try{return localStorage.getItem("bsy_danisman")==="1"}catch(e){return false}}
 function render(o){const app=$("app");app.textContent="";
   const title=s(o.t)||"İkinci el araç";document.title=title+" · Beysoy 2. El";
