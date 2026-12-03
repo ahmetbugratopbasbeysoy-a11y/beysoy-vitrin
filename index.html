@@ -82,6 +82,10 @@ function ekSvg(parts){const NS="http://www.w3.org/2000/svg";const E=(t,a)=>{cons
   R("solOnC",4,18,26,30,8);R("solOnK",4,51,26,30,4);R("solArK",4,84,26,30,4);R("solArC",4,117,26,30,8);R("sagOnC",90,18,26,30,8);R("sagOnK",90,51,26,30,4);R("sagArK",90,84,26,30,4);R("sagArC",90,117,26,30,8);
   const tx=E("text",{x:60,y:169,"text-anchor":"middle","font-size":"8",fill:"currentColor",opacity:".6"});tx.textContent="ön ↑";sv.insertBefore(tx,sv.firstChild);return sv}
 function truck(){const NS="http://www.w3.org/2000/svg";const sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 120 60");sv.innerHTML='<rect x="4" y="12" width="70" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M74 22h22l14 14v8H74z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="48" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="48" r="7" fill="none" stroke="currentColor" stroke-width="3"/>';return sv}
+const CANLI="stok.json";let CL=null;
+async function canli(){if(CL)return CL;try{const r=await fetch(CANLI+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();CL=j&&typeof j==="object"&&j.a?j:{a:{}};}catch(e){CL=null}return CL}
+function plakaOf(k){k=s(k).toUpperCase().replace(/[^A-Z0-9]/g,"");const m=/^P?(\d{2}[A-Z]{1,3}\d{2,5})$/.exec(k);return m?m[1]:""}
+function birlestir(o,c){const x=Object.assign({},o);if(+c.f>0)x.f=+c.f;if(+c.km>0)x.km=+c.km;["ls","la","lb"].forEach(q=>{if(c[q])x[q]=c[q]});if(!x.t&&c.t)x.t=c.t;if(!x.y&&c.y)x.y=c.y;if(!x.r&&c.r)x.r=c.r;x._canli=1;return x}
 function staffKey(){try{return localStorage.getItem("bsy_danisman")==="1"}catch(e){return false}}
 function render(o){const app=$("app");app.textContent="";
   const title=s(o.t)||"İkinci el araç";document.title=title+" · Beysoy 2. El";
@@ -100,7 +104,8 @@ function render(o){const app=$("app");app.textContent="";
   app.appendChild(gal);
   const chips=[o.y?String(o.y|0):"",o.km?(+o.km).toLocaleString("tr-TR")+" km":"",s(o.r)].filter(Boolean);
   const head=el("section",{class:"card"},[el("h1",{text:title}),chips.length?el("div",{class:"chips"},chips.map(c=>el("span",{class:"chip",text:c}))):null]);
-  if(+o.f>0)head.appendChild(el("div",{class:"price"},[el("span",{text:"Liste fiyatı"}),el("b",{text:tl(+o.f)})]));
+  if(o._yok)head.appendChild(el("div",{class:"price"},[el("span",{text:"Durum"}),el("b",{style:"font-size:clamp(20px,6vw,28px)",text:"Satıldı / satıştan kalktı"})]));
+  else if(+o.f>0)head.appendChild(el("div",{class:"price"},[el("span",{text:"Liste fiyatı"}),el("b",{text:tl(+o.f)})]));
   app.appendChild(head);
   const code=s(o.e);const parts={};if(/^[0-3]{13}$/.test(code))EK_P.forEach((p,i)=>{if(+code[i])parts[p]=+code[i]});
   const others=(Array.isArray(o.eo)?o.eo:[]).filter(x=>x&&typeof x.t==="string"&&[1,2,3].includes(x.s)).slice(0,8);
@@ -113,14 +118,18 @@ function render(o){const app=$("app");app.textContent="";
   if(links.length)app.appendChild(el("section",{class:"card"},[el("div",{class:"h2",text:"İlanlar"}),el("div",{class:"links"},links.map(q=>el("a",{class:"btn",href:q[0],target:"_blank",rel:"noopener",text:q[1]+" ↗"})))]));
   const tel=phone(o.p),ad=s(o.n).trim();
   if(tel||ad){app.appendChild(el("section",{class:"card"},[el("div",{class:"dan"},[el("div",{class:"av",text:(ad||"B").charAt(0).toLocaleUpperCase("tr")}),el("div",{},[el("b",{text:ad||"Satış danışmanınız"}),el("div",{class:"meta"},["Beysoy Otomotiv",tel?" · ":"",tel?el("span",{class:"tel",text:telFmt(tel)}):null])])])]))}
-  app.appendChild(el("p",{class:"note",text:"Fiyat ve bilgiler bilgilendirme amaçlıdır; aracın son durumu için danışmanınızla görüşün."}));
+  app.appendChild(el("p",{class:"note",text:(o._canli&&o._t?"Fiyat ve bilgiler "+new Date(o._t).toLocaleDateString("tr-TR")+" tarihli güncel listeden alınmıştır. ":"")+"Fiyat ve bilgiler bilgilendirme amaçlıdır; aracın son durumu için danışmanınızla görüşün."}));
   if(tel){const msg="Merhaba, "+[o.y?String(o.y|0):"",title].filter(Boolean).join(" ")+(o.km?" ("+(+o.km).toLocaleString("tr-TR")+" km)":"")+" aracınızla ilgileniyorum.";
     $("call").href="tel:+"+tel;$("call").textContent="Ara";$("call").setAttribute("aria-label","Ara: "+telFmt(tel));
     $("wa").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);$("bar").hidden=false}
   if(k){const sf=el("div",{class:"staff"},[el("span",{text:"Beysoy ekibi:"}),el("a",{href:OTOPANEL+"#arac-"+k,target:"_blank",rel:"noopener",text:"OtoPanel'de aç"}),el("a",{href:"#",onclick:e=>{e.preventDefault();try{localStorage.setItem("bsy_danisman",staffKey()?"0":"1")}catch(er){}render(o)},text:staffKey()?"Danışman modunu kapat":"Bu telefonda danışman modunu aç"})]);app.appendChild(sf)}}
 function empty(msg){$("app").textContent="";$("bar").hidden=true;$("app").appendChild(el("div",{class:"empty"},[el("h1",{text:"Beysoy 2. El"}),el("p",{text:msg})]))}
 async function load(){const h=location.hash;if(!h||h.length<3){empty("Araç bilgisi için araç üzerindeki QR kodu okutun ya da danışmanınızın gönderdiği bağlantıyı açın.");return}
-  try{const o=await decode(h);if(!o)throw 0;render(o);scrollTo(0,0)}catch(e){empty("Bu bağlantı açılamadı. Danışmanınızdan yeni bağlantı isteyin.")}}
+  let o=null;try{const pm=/^#P([A-Z0-9]+)(?:~([A-Z2-7]*))?$/.exec(h);if(pm){o={k:pm[1]};if(pm[2]){try{const d=JSON.parse(new TextDecoder().decode(b32dec(pm[2])));if(d&&typeof d==="object"){o.n=d.n;o.p=d.p}}catch(e){}}}else o=await decode(h)}catch(e){o=null}
+  if(!o){empty("Bu bağlantı açılamadı. Danışmanınızdan yeni bağlantı isteyin.");return}
+  const pl=plakaOf(o.k);if(pl&&o.t)render(o);
+  if(pl){const c=await canli();if(c){const v=c.a[pl];if(v)o=Object.assign(birlestir(o,v),{_t:c.t});else if(o.t)o=Object.assign({},o,{_yok:1});else{empty("Bu araç satıldı ya da satıştan kalktı. Diğer araçlarımız için danışmanınıza yazın.");return}}else if(!o.t){empty("Araç bilgisi şu an alınamadı. Biraz sonra tekrar deneyin.");return}}
+  render(o);scrollTo(0,0)}
 addEventListener("hashchange",load);load();
 }
 </script>
